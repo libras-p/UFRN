@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Símbolo Libras — Animação Sutil</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+    }
+
+    .scene {
+      width: 320px;
+      height: 320px;
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Foco principal: mão esquerda com oscilação suave */
+    .mao-esquerda {
+      transform-box: fill-box;
+      transform-origin: 72% 68%;
+      animation: oscilar-esquerda 2s ease-in-out infinite;
+    }
+
+    /* Mão direita: leve respiro / microdeslocamento sincronizado */
+    .mao-direita {
+      transform-box: fill-box;
+      transform-origin: 35% 75%;
+      animation: respiro-direita 2s ease-in-out infinite;
+    }
+
+    /* Base inferior: microdeslocamento vertical bem sutil */
+    .base-inferior {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      animation: respiro-base 2s ease-in-out infinite;
+    }
+
+    /* Rastros em degradê: acompanhamento discreto */
+    .rastro {
+      animation: rastro-suave 2s ease-in-out infinite;
+    }
+
+    @keyframes oscilar-esquerda {
+      0%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(-7deg) scale(1.02);
+      }
+    }
+
+    @keyframes respiro-direita {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate(2px, -2px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes respiro-base {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(2px);
+      }
+    }
+
+    @keyframes rastro-suave {
+      0%, 100% {
+        opacity: 0.78;
+      }
+      50% {
+        opacity: 0.95;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!--
+      Substitua os grupos (<g class="...">) pelos vetores/caminhos exatos do símbolo
+      ou pela imagem recortada de cada parte mantendo o fundo branco (#FFFFFF).
+    -->
+    <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-label="Símbolo da Libras animado">
+      <defs>
+        <linearGradient id="gradRastro" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8ec5fc" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <rect width="256" height="256" fill="#ffffff" />
+
+      <!-- Área indicativa dos rastros em degradê azul-claro -->
+      <g class="rastro">
+        <path d="M118 106 Q155 125 170 185 L125 180 Q125 140 105 118 Z" fill="url(#gradRastro)" />
+      </g>
+
+      <!-- Mão esquerda (foco principal) -->
+      <g class="mao-esquerda">
+        <!-- Insira aqui o <path> ou <image> recortado da mão esquerda -->
+      </g>
+
+      <!-- Mão direita (microdeslocamento sutil) -->
+      <g class="mao-direita">
+        <!-- Insira aqui o <path> ou <image> recortado da mão direita -->
+      </g>
+
+      <!-- Base inferior (microdeslocamento sutil) -->
+      <g class="base-inferior">
+        <!-- Insira aqui o <path> ou <image> recortado da base inferior -->
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
